@@ -32,7 +32,11 @@ var chromeOSRange oncePrefix
 // See https://tailscale.com/s/cgnat
 // Note that Tailscale does not assign out of the ChromeOSVMRange.
 func CGNATRange() netip.Prefix {
-	cgnatRange.Do(func() { mustPrefix(&cgnatRange.v, "100.64.0.0/10") })
+	// cgnat fork: this tailnet only assigns from 100.81.0.0/16. The rest of
+	// 100.64.0.0/10 is the university uplink's real CGNAT (sun sits at
+	// 100.124.4.158), which must not be routed to tailscale0 or dropped by
+	// the ts-input/ts-forward rules.
+	cgnatRange.Do(func() { mustPrefix(&cgnatRange.v, "100.81.0.0/16") })
 	return cgnatRange.v
 }
 
